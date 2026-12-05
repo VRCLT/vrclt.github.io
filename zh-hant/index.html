@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-Hant" data-site-version="987b1d19f992">
+<html lang="zh-Hant" data-site-version="5ade55c46284">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google" content="notranslate">
-  <meta name="theme-color" content="#192c3d">
-  <title>VRCLT — VRChat 與 Discord 即時語音翻譯</title>
-  <meta name="description" content="VRCLT 2.1 在同一個 Windows 視窗中提供麥克風翻譯和對方說話的即時字幕，支援 VRChat 與 Discord。">
+  <meta name="theme-color" content="#f4efe3">
+  <title>VRCLT — VRChat 即時語音翻譯與字幕</title>
+  <meta name="description" content="儘管開口，翻譯交給 VRCLT。這是一款 Windows 應用程式，在 VRChat 和 Discord 中把你說的話即時翻譯成對方的語言，並把對方說的話顯示為你的語言字幕。">
   <link rel="canonical" href="https://vrclt.github.io/zh-hant/">
   <link rel="alternate" hreflang="en" href="https://vrclt.github.io/en/">
   <link rel="alternate" hreflang="ko" href="https://vrclt.github.io/ko/">
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://vrclt.github.io/zh-hant/">
   <link rel="alternate" hreflang="x-default" href="https://vrclt.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VRCLT — VRChat 與 Discord 即時語音翻譯">
-  <meta property="og:description" content="VRCLT 2.1 在同一個 Windows 視窗中提供麥克風翻譯和對方說話的即時字幕，支援 VRChat 與 Discord。">
+  <meta property="og:title" content="VRCLT — VRChat 即時語音翻譯與字幕">
+  <meta property="og:description" content="儘管開口，翻譯交給 VRCLT。這是一款 Windows 應用程式，在 VRChat 和 Discord 中把你說的話即時翻譯成對方的語言，並把對方說的話顯示為你的語言字幕。">
   <meta property="og:url" content="https://vrclt.github.io/zh-hant/">
   <meta property="og:image" content="https://vrclt.github.io/assets/social.png">
   <meta property="og:image:width" content="1200">
@@ -26,107 +26,168 @@
   <link rel="icon" href="../assets/icon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <script src="../locale.js?v=29fbffd200a1"></script>
-  <link rel="preload" href="../assets/vrclt-sans-bold.woff2?v=a84a852ba93c" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=07ea2a57adef">
-  <script src="../app.js?v=d627b642f167" defer></script>
+  <script>(function(c){c.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("press")})(document.documentElement.classList)</script>
+  <link rel="preload" href="../assets/vrclt-sans-black.woff2?v=479158f42b67" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/vrclt-sans-bold.woff2?v=d371e322d50e" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=b65d32487075">
+  <script src="../app.js?v=80e18de1af19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要內容</a>
+  <i class="mark left" aria-hidden="true"></i><i class="mark right" aria-hidden="true"></i>
+  <svg class="inks" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="tone-sun" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -60 0 0 0 30.5" result="dots"/><feFlood flood-color="#ffd21f"/><feComposite in2="dots" operator="in"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <filter id="tone-pink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -60 0 0 0 30.5" result="dots"/><feFlood flood-color="#ff4f9a"/><feComposite in2="dots" operator="in"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <filter id="tone-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -60 0 0 0 30.5" result="dots"/><feFlood flood-color="#1b1a1f"/><feComposite in2="dots" operator="in"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  </svg>
   <header class="site-header wrap">
-    <a class="brand" href="./" aria-label="VRCLT 首頁"><img src="../assets/logo-light.svg" width="153" height="45" alt="VRCLT"></a>
+    <a class="brand" href="./" aria-label="VRCLT 首頁"><img src="../assets/logo-light.svg" width="136" height="40" alt="VRCLT"></a>
     <nav aria-label="主要導覽">
       <a href="#inside">查看應用程式</a>
       <a href="#start">開始使用</a>
-      <a href="https://github.com/VRCLT/VRCLT">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="#engines">翻譯引擎</a>
+      <a href="https://github.com/VRCLT/VRCLT">GitHub<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </nav>
     <details class="language-menu" translate="no">
-      <summary aria-label="選擇語言"><svg class="language-globe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 0 0 18 18 18 0 0 0 0-18Z"/></svg>繁體中文<svg class="language-chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
-      <div class="language-links"><a href="../en/?v=987b1d19f992" data-language="en" lang="en" hreflang="en">English</a><a href="../ko/?v=987b1d19f992" data-language="ko" lang="ko" hreflang="ko">한국어</a><a href="../ja/?v=987b1d19f992" data-language="ja" lang="ja" hreflang="ja">日本語</a><a href="../zh/?v=987b1d19f992" data-language="zh" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../zh-hant/?v=987b1d19f992" data-language="zh-hant" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></div>
+      <summary aria-label="選擇語言"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 0 0 18 18 18 0 0 0 0-18Z"/></svg>繁體中文<svg class="chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <div class="language-links"><a href="../en/?v=5ade55c46284" data-language="en" lang="en" hreflang="en">English</a><a href="../ko/?v=5ade55c46284" data-language="ko" lang="ko" hreflang="ko">한국어</a><a href="../ja/?v=5ade55c46284" data-language="ja" lang="ja" hreflang="ja">日本語</a><a href="../zh/?v=5ade55c46284" data-language="zh" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../zh-hant/?v=5ade55c46284" data-language="zh-hant" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></div>
     </details>
   </header>
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-heading">
-        <h1 id="hero-title">即時<br><span>語音翻譯</span></h1>
-        <div class="hero-copy">
-        <p class="hero-description">VRCLT 2.1 在同一個 Windows 視窗中提供麥克風翻譯和對方說話的即時字幕，支援 VRChat 與 Discord。</p>
+      <div class="pitch">
+        <h1 id="hero-title"><span>儘管​開口。</span> <span class="second">翻譯​交給我們。</span><i class="tone dusk" aria-hidden="true"><i></i></i></h1>
+        <p class="hero-sub">和 VRChat 裡說其他語言的人直接聊天就好。<b>你說的話會以對方的語言</b>傳出去，<b>對方說的話會變成你的語言字幕</b>顯示出來。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/VRCLT/VRCLT/releases/latest">下載 Windows 版<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+          <a class="plate-button" href="https://github.com/VRCLT/VRCLT/releases/latest"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>下載 Windows 版</span></a>
+          <p class="requirements">應用程式免費 · 開源 · Windows x64 · 需要翻譯服務的 API 金鑰</p>
         </div>
-        <p class="requirements">Windows x64 / 翻譯服務 API 金鑰</p>
+      </div>
+      <div class="sheet">
+        <div class="tone sun" aria-hidden="true"><i></i></div>
+        <div class="tone dusk" aria-hidden="true"><i></i></div>
+        <div class="tone screen" aria-hidden="true"><i></i></div>
+        <div class="sheet-head">
+          <div class="turn-tabs" role="tablist" aria-label="選擇對話方向">
+            <button type="button" role="tab" id="tab-turn-them" aria-selected="true" aria-controls="turn-them" tabindex="0">對方說話時</button>
+            <button type="button" role="tab" id="tab-turn-me" aria-selected="false" aria-controls="turn-me" tabindex="-1">你說話時</button>
+          </div>
+          <p class="fine">這是範例對話。</p>
         </div>
+        <div class="turns">
+        <div class="turn" role="tabpanel" id="turn-them" aria-labelledby="tab-turn-them">
+          <div class="bubble pink first"><p class="who">對方說<span lang="ja">日本語</span></p><p class="line" lang="ja">はじめまして！​どこから​来たんですか？</p></div>
+          <div class="bubble blue"><p class="who">你眼前出現字幕<span>繁體中文</span></p><p class="line">初次見面！​你是​從哪裡​來的？</p></div>
+        </div>
+        <div class="turn" role="tabpanel" id="turn-me" aria-labelledby="tab-turn-me" hidden>
+          <div class="bubble blue first"><p class="who">你說<span>繁體中文</span></p><p class="line">我來自​台灣。​要不要​一起​逛逛？</p></div>
+          <div class="bubble pink"><p class="who">對方聽到的是<span lang="ja">日本語</span></p><p class="line" lang="ja">台湾から​来ました。​一緒に​回りませんか？</p></div>
+        </div>
+        </div>
+        <div class="tipped">
+          <figure class="plate plate-subtitles"><figcaption>頭戴裝置內的字幕 · 實際畫面</figcaption><img src="../assets/native-subtitles-zh.png" alt="帶有說話者標籤的 VRCLT SteamVR 字幕" width="1280" height="320"></figure>
+          <figure class="plate plate-wrist"><figcaption>手腕選單 · 實際畫面</figcaption><img src="../assets/native-wrist-zh.png" alt="控制翻譯和字幕的 VRCLT 手腕選單" width="720" height="480"></figure>
+        </div>
+        <noscript><style>.turn-tabs{display:none}.turn[hidden]{display:grid!important}</style></noscript>
       </div>
     </section>
 
-    <section class="cover wrap" aria-label="VRCLT 的功能">
-      <figure class="cover-figure">
-        <div class="cover-stage"><img src="../assets/native-console-zh.png" alt="包含翻譯、字幕和麥克風控制的 VRCLT 桌面面板，畫面為簡體中文介面" width="980" height="828" fetchpriority="high"></div>
-      </figure>
-      <div class="ways">
-        <article><h2>就像是自己學會了另一種語言</h2><p>對著麥克風說話，翻譯後的語音就會傳入 VRChat 或 Discord。你可以選擇對方的語言。</p></article>
-        <article><h2>即時翻譯對方的語言。</h2><p>將對方的話轉換為選定語言的字幕。在應用程式、桌面或 SteamVR 中都能查看。</p></article>
-        <article><h2>支援在 VR 中修改設定。</h2><p>透過手腕選單切換語言，在 SteamVR 面板中調整設定，也能將翻譯傳送至 VRChat 聊天框。</p></article>
-      </div>
+    <section class="ways wrap" aria-label="對話​是這樣​進行的。">
+      <article class="way way-out">
+        <h2>你一開口，​翻譯後的聲音​就傳出去。</h2>
+        <p class="ribbon"><span class="from">你的聲音</span><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 12h42m-9-9 9 9-9 9"/></svg><span class="to">翻譯後的語音​和聊天框文字</span></p>
+        <p class="way-body">對著麥克風說話，翻譯後的語音就會傳到 VRChat 或 Discord。在 VRChat 聊天框中也會以文字顯示。</p>
+      </article>
+      <article class="way way-in">
+        <h2>聽到的話，​會變成字幕​顯示出來。</h2>
+        <p class="ribbon"><span class="from">對方的聲音</span><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 12h42m-9-9 9 9-9 9"/></svg><span class="to">你的語言字幕</span></p>
+        <p class="way-body">對方說的話會以字幕顯示在桌面視窗和頭戴裝置裡。引擎支援時，還會區分是誰在說話。</p>
+      </article>
     </section>
 
-    <section class="inside" id="inside" aria-labelledby="inside-title">
-      <div class="wrap">
-        <div class="section-heading"><h2 id="inside-title">字幕清晰可見，操作抬腕即達。</h2></div>
+    <section class="inside wrap" id="inside" aria-labelledby="inside-title">
+      <div class="inside-text">
+        <h2 id="inside-title">實際畫面​如下。</h2>
         <div class="gallery-tabs" role="tablist" aria-label="選擇應用程式截圖">
-          <button type="button" role="tab" id="tab-desktop" aria-selected="false" aria-controls="panel-desktop" tabindex="-1">桌面</button>
-          <button type="button" role="tab" id="tab-subtitles" aria-selected="true" aria-controls="panel-subtitles" tabindex="0">VR 字幕</button>
+          <button type="button" role="tab" id="tab-steamvr" aria-selected="true" aria-controls="panel-steamvr" tabindex="0">SteamVR</button>
+          <button type="button" role="tab" id="tab-subtitles" aria-selected="false" aria-controls="panel-subtitles" tabindex="-1">VR 字幕</button>
           <button type="button" role="tab" id="tab-wrist" aria-selected="false" aria-controls="panel-wrist" tabindex="-1">手腕選單</button>
-          <button type="button" role="tab" id="tab-steamvr" aria-selected="false" aria-controls="panel-steamvr" tabindex="-1">SteamVR</button>
+          <button type="button" role="tab" id="tab-desktop" aria-selected="false" aria-controls="panel-desktop" tabindex="-1">桌面</button>
         </div>
-        <div class="gallery">
-          <figure role="tabpanel" id="panel-desktop" aria-labelledby="tab-desktop" tabindex="0" hidden><div class="gallery-stage"><img src="../assets/native-console-zh.png" alt="包含翻譯、字幕和麥克風控制的 VRCLT 桌面面板，畫面為簡體中文介面" width="980" height="828" loading="lazy"></div></figure>
-          <figure role="tabpanel" id="panel-subtitles" aria-labelledby="tab-subtitles" tabindex="0"><div class="gallery-stage gallery-stage-subtitles"><img src="../assets/native-subtitles-zh.png" alt="帶有說話者標籤的 VRCLT SteamVR 字幕" loading="lazy"></div><figcaption>引擎支援時，也會顯示說話者標籤。</figcaption></figure>
-          <figure role="tabpanel" id="panel-wrist" aria-labelledby="tab-wrist" tabindex="0" hidden><div class="gallery-stage gallery-stage-wrist"><img src="../assets/native-wrist-zh.png" alt="控制翻譯和字幕的 VRCLT 手腕選單" width="720" height="480" loading="lazy"></div></figure>
-          <figure role="tabpanel" id="panel-steamvr" aria-labelledby="tab-steamvr" tabindex="0" hidden><div class="gallery-stage"><img src="../assets/native-steamvr-dashboard-zh.png" alt="VRCLT SteamVR 面板設定" width="960" height="484" loading="lazy"></div></figure>
-        </div>
-        <p class="gallery-note">桌面控制台、手腕選單與 SteamVR 面板。畫面採用簡體中文介面及範例對話。</p>
-        <noscript><p>JavaScript 已停用，以下顯示全部截圖。</p><style>.gallery-tabs{display:none}.gallery [hidden]{display:block!important}</style></noscript>
+        <div class="headset-note"><h3>不必​拿下​頭戴裝置。</h3><p>在手腕選單切換語言，在 SteamVR 面板中調整設定。</p></div>
+      </div>
+      <div class="gallery">
+        <figure class="plate" role="tabpanel" id="panel-steamvr" aria-labelledby="tab-steamvr" tabindex="0"><img src="../assets/native-steamvr-dashboard-zh.png" alt="VRCLT SteamVR 面板設定" width="960" height="484" loading="lazy"></figure>
+        <figure class="plate" role="tabpanel" id="panel-subtitles" aria-labelledby="tab-subtitles" tabindex="0" hidden><img src="../assets/native-subtitles-zh.png" alt="帶有說話者標籤的 VRCLT SteamVR 字幕" width="1280" height="320" loading="lazy"><figcaption>引擎支援時，也會顯示說話者標籤。</figcaption></figure>
+        <figure class="plate" role="tabpanel" id="panel-wrist" aria-labelledby="tab-wrist" tabindex="0" hidden><img src="../assets/native-wrist-zh.png" alt="控制翻譯和字幕的 VRCLT 手腕選單" width="720" height="480" loading="lazy"></figure>
+        <figure class="plate" role="tabpanel" id="panel-desktop" aria-labelledby="tab-desktop" tabindex="0" hidden><img src="../assets/native-console-zh.png" alt="包含翻譯、字幕和麥克風控制的 VRCLT 桌面面板，畫面為簡體中文介面" width="980" height="828" loading="lazy"></figure>
+        <p class="fine">桌面控制台、手腕選單與 SteamVR 面板。畫面採用簡體中文介面及範例對話。</p>
+        <noscript><p class="fine">JavaScript 已停用，以下顯示全部截圖。</p><style>.gallery-tabs{display:none}.gallery [hidden]{display:block!important}</style></noscript>
+      </div>
+    </section>
+
+    <section class="speed" aria-labelledby="speed-title">
+      <div class="wrap">
+        <h2 id="speed-title">翻譯出​第一句話，​大約 1.9 秒。</h2>
+        <div class="ruler" aria-hidden="true"><i class="spoken"></i><i class="arrived"></i><span class="at-start">開始說話</span><span class="at-first">第一句譯文</span><span class="second first" style="--at:0%">0</span><span class="second" style="--at:33.33%">1</span><span class="second" style="--at:66.67%">2</span><span class="second last" style="--at:100%">3 秒</span></div>
+        <p class="fine">這是本專案使用 Gemini 4 Live Translate 實測的數值，會因引擎和網路而有所不同。</p>
       </div>
     </section>
 
     <section class="start wrap" id="start" aria-labelledby="start-title">
-      <div class="section-heading"><h2 id="start-title">開始之前</h2><a class="text-link" href="https://github.com/VRCLT/VRCLT/blob/main/README.zh.md">閱讀設定指南（簡體中文） <span aria-hidden="true">↗</span></a></div>
+      <div class="heading-row"><h2 id="start-title">三個步驟​就能開始。</h2><a class="text-link" href="https://github.com/VRCLT/VRCLT/blob/main/README.zh.md">閱讀設定指南（簡體中文）<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
       <ol class="steps">
-        <li><h3>下載 VRCLT</h3><p>下載並開啟 Windows x64 的 EXE 檔。ZIP 包含相同的應用程式。 從 2.1 起，結束應用程式時會自動安裝更新。</p><a class="text-link" href="https://github.com/VRCLT/VRCLT/releases/latest">前往下載 <span aria-hidden="true">↗</span></a></li>
-        <li><h3>輸入 API 金鑰</h3><p>選擇翻譯引擎，向對應服務取得 API 金鑰，並填入應用程式設定。服務使用費用另計。</p><a class="text-link" href="#engines">查看翻譯引擎 <span aria-hidden="true">↓</span></a></li>
-        <li><h3>連接音訊</h3><p>文字模式和字幕無需 VB-CABLE。傳送翻譯語音時，將輸出設為 CABLE Input，並在通話軟體選擇 CABLE Output 作為麥克風。</p><a class="text-link" href="https://vb-audio.com/Cable/">VB-Cable <span aria-hidden="true">↗</span></a></li>
+        <li><h3>下載 VRCLT</h3><p>下載 Windows x64 執行檔並開啟。ZIP 內含相同的應用程式。新版本會在結束應用程式時自動安裝。</p><a class="text-link" href="https://github.com/VRCLT/VRCLT/releases/latest">前往下載<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+        <li><h3>輸入 API 金鑰</h3><p>選擇翻譯引擎，填入在該服務申請的 API 金鑰。翻譯費用由該服務另行收取。</p><a class="text-link" href="#engines">查看翻譯引擎<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v9m-4-4 4 4 4-4"/></svg></a></li>
+        <li><h3>連接音訊</h3><p>字幕和文字模式可以直接使用。要傳送翻譯後的語音，請將 VRCLT 的輸出設為 CABLE Input，並將通話軟體的麥克風設為 CABLE Output。</p><a class="text-link" href="https://vb-audio.com/Cable/">VB-CABLE<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
       </ol>
       <figure class="audio-route">
-        <figcaption class="visually-hidden">翻譯語音的傳輸路徑</figcaption>
+        <figcaption>翻譯語音的傳輸路徑</figcaption>
         <ol>
-          <li>你的麥克風</li>
-          <li translate="no">VRCLT</li>
-          <li translate="no">CABLE Input <span aria-hidden="true">→</span> Output</li>
-          <li translate="no">VRChat / Discord</li>
+          <li><span>你的麥克風</span></li>
+          <li translate="no"><span>VRCLT</span></li>
+          <li translate="no"><span>CABLE Input / Output</span></li>
+          <li translate="no"><span>VRChat / Discord</span></li>
         </ol>
       </figure>
     </section>
 
-    <section class="engine-section wrap" id="engines" aria-labelledby="engines-title">
-      <div class="engine-intro"><h2 id="engines-title">支援的翻譯引擎</h2><p>需要區分說話者時推薦 Soniox，若想從免費額度開始可選 Gemini 4 Live Translate。也支援 Qwen 和 GPT。使用額度以各服務為準。</p><a class="text-link" href="https://github.com/VRCLT/VRCLT/blob/main/README.zh.md">查看各引擎設定（簡體中文） <span aria-hidden="true">↗</span></a></div>
+    <section class="engines wrap" id="engines" aria-labelledby="engines-title">
+      <div class="engine-intro"><h2 id="engines-title">翻譯引擎​可自由選擇。</h2><p>想在對話中區分說話者，推薦 Soniox；想免費開始，推薦 Gemini 4 Live Translate。也可以使用 Qwen 和 GPT。費用與使用額度依各服務而異。</p><a class="text-link" href="https://github.com/VRCLT/VRCLT/blob/main/README.zh.md">查看各引擎設定（簡體中文）<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
       <div class="engine-list">
-        <a href="https://console.soniox.com/"><strong>Soniox</strong><span>控制台 <span aria-hidden="true">↗</span></span></a>
-        <a href="https://aistudio.google.com/apikey"><strong>Gemini 4 Live Translate</strong><span>API 金鑰 <span aria-hidden="true">↗</span></span></a>
-        <a href="https://www.alibabacloud.com/product/modelstudio"><strong>Qwen LiveTranslate</strong><span>控制台 <span aria-hidden="true">↗</span></span></a>
-        <a href="https://platform.openai.com/api-keys"><strong>GPT (OpenAI Realtime)</strong><span>API 金鑰 <span aria-hidden="true">↗</span></span></a>
+        <a href="https://console.soniox.com/"><strong>Soniox</strong><em>字幕可以區分說話者</em><span>取得金鑰<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>
+        <a href="https://aistudio.google.com/apikey"><strong>Gemini 4 Live Translate</strong><em>可以從免費額度開始</em><span>取得金鑰<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>
+        <a href="https://www.alibabacloud.com/product/modelstudio"><strong>Qwen LiveTranslate</strong><em>使用 Alibaba Cloud Model Studio 的金鑰</em><span>取得金鑰<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>
+        <a href="https://platform.openai.com/api-keys"><strong>GPT (OpenAI Realtime)</strong><em>使用 OpenAI API 金鑰</em><span>取得金鑰<svg class="out" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>
       </div>
     </section>
 
-    <section class="faq wrap" aria-labelledby="faq-title"><h2 id="faq-title">使用須知</h2><div class="faq-items">
-      <details><summary>免費嗎？<span aria-hidden="true">+</span></summary><p>應用程式採用 MIT 開源授權。翻譯使用你自己的 API 金鑰，服務提供者可能依使用量收費。請在開始前確認費率與餘額。</p></details>
-      <details><summary>一定需要 VR 頭戴裝置嗎？<span aria-hidden="true">+</span></summary><p>不需要。僅使用 Windows PC，即可體驗語音翻譯與桌面字幕。連接 SteamVR 後，還可解鎖 VR 字幕與手腕選單，暢享 PC 與 VR 雙場景體驗。</p></details>
-      <details><summary>音訊和 API 金鑰會傳送到哪裡？<span aria-hidden="true">+</span></summary><p>音訊會傳送至你選擇的翻譯服務。API 金鑰和應用程式設定儲存在本機。使用前請了解對應服務的資料處理政策。</p></details>
+    <section class="faq wrap" aria-labelledby="faq-title"><h2 id="faq-title">常見問題</h2><div class="faq-items">
+      <details><summary>免費嗎？<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>應用程式是採用 MIT 授權的開源軟體，可以免費使用。翻譯使用你自己申請的 API 金鑰，所選服務可能會收取使用費用。開始前請確認該服務的費率與餘額。</p></details>
+      <details><summary>一定需要 VR 頭戴裝置嗎？<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>不需要。只要有 Windows PC，就能使用語音翻譯和桌面字幕。若要在頭戴裝置裡使用字幕和手腕選單，則需要 SteamVR。</p></details>
+      <details><summary>我的聲音和 API 金鑰會去哪裡？<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary><p>語音會傳送到你選擇的翻譯服務進行處理。API 金鑰和設定儲存在你的電腦上。使用前請確認該服務的資料處理政策。</p></details>
     </div></section>
 
-    <section class="closing"><div class="wrap"><h2>下載 VRCLT</h2><a class="button button-primary" href="https://github.com/VRCLT/VRCLT/releases/latest">下載 Windows 版 <span aria-hidden="true">↗</span></a></div></section>
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <div class="turn">
+        <div class="tone sun" aria-hidden="true"><i></i></div>
+        <div class="bubble pink first"><p class="who">對方說<span lang="ja">日本語</span></p><p class="line" lang="ja">いいですね、​行きましょう！</p></div>
+        <div class="bubble blue"><p class="who">你眼前出現字幕<span>繁體中文</span></p><p class="line">好啊，​走吧！</p></div>
+      </div>
+      <div class="closing-text">
+        <h2 id="closing-title">現在，​主動去​打個招呼吧。</h2>
+        <a class="plate-button" href="https://github.com/VRCLT/VRCLT/releases/latest"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>下載 Windows 版</span></a>
+        <p class="requirements">應用程式免費 · 開源 · Windows x64 · 需要翻譯服務的 API 金鑰</p>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer wrap"><a class="brand" href="./"><img src="../assets/logo-light.svg" width="119" height="35" alt="VRCLT"></a><p>獨立開發的開源專案，與 VRChat、Discord 或 Valve 並無官方合作關係。</p><div><a href="https://github.com/VRCLT/VRCLT/blob/main/README.zh.md">使用文件（簡體中文）</a><a href="https://github.com/VRCLT/VRCLT/issues">回報問題</a><a href="https://github.com/VRCLT/VRCLT/blob/main/LICENSE">MIT</a></div></footer>
+  <footer class="site-footer wrap">
+    <a class="brand" href="./"><img src="../assets/logo-light.svg" width="109" height="32" alt="VRCLT"></a>
+    <p>獨立開發的開源專案，與 VRChat、Discord 或 Valve 並無官方合作關係。</p>
+    <div class="footer-links"><a href="https://github.com/VRCLT/VRCLT/blob/main/README.zh.md">使用文件（簡體中文）</a><a href="https://github.com/VRCLT/VRCLT/issues">回報問題</a><a href="https://github.com/VRCLT/VRCLT/blob/main/LICENSE">MIT</a></div>
+    <div class="ink-bar" aria-hidden="true" translate="no"><i>PINK</i><i>BLUE</i><i>SUN</i><i>BLACK</i></div>
+  </footer>
 </body>
 </html>
